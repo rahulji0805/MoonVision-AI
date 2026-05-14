@@ -40,7 +40,7 @@ MoonVision AI adds intelligence by understanding events in real time and generat
 ## Installation
 
 ```bash
-git clone https://github.com/your-username/MoonVision-AI.git
+git clone https://github.com/rahulji0805/MoonVision-AI.git
 cd MoonVision-AI
 ```
 
