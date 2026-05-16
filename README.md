@@ -164,7 +164,7 @@ MoonVision-AI/
 │   └── src/
 │       └── App.jsx          # React dashboard
 ├── assets/
-│   └── demo.gif             # Demo GIF
+│   └── MoonVision AI.gif             # Demo GIF
 ├── data/
 │   ├── screenshots/         # Auto-saved intrusion images
 │   └── logs.db              # SQLite database
