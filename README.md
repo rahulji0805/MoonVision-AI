@@ -1,4 +1,14 @@
-# MoonVision-AI
+<div align="center">
+
+# 🌙 MoonVision AI
+
+### Real-Time AI Security & Surveillance System
+
+![Demo](assets/MoonVision%20AI.gif)
+
+</div>
+
+---
 
 **Course:** Computer Vision / AI Security Systems  
 **Technology:** Python, YOLOv8, OpenCV, FastAPI, React.js, SQLite
@@ -42,14 +52,14 @@ MoonVision AI adds intelligence by understanding events in real time and generat
 ```bash
 git clone https://github.com/rahulji0805/MoonVision-AI.git
 cd MoonVision-AI
+pip install -r requirements.txt
 ```
 
 ### Backend
 
 ```bash
 cd backend
-pip install -r requirements.txt
-uvicorn main:app --reload
+python main.py
 ```
 
 ### Frontend
@@ -60,45 +70,18 @@ npm install
 npm run dev
 ```
 
-### Environment Setup
-
-Create a `.env` file inside `backend/`:
-
-```
-CAMERA_SOURCE=0
-CONFIDENCE_THRESHOLD=0.5
-SCREENSHOT_DIR=../data/screenshots
-```
+Open `http://localhost:5173` in your browser.
 
 ---
 
 ## Usage
 
-### Basic Usage
-
-```bash
-python backend/main.py
-```
-
-### With Dashboard
-
-```bash
-# Terminal 1 — start backend
-uvicorn backend.main:app --reload
-
-# Terminal 2 — start frontend
-cd frontend && npm run dev
-```
-
-### With Custom Zone
-
-```python
-from backend.zone_manager import ZoneManager
-
-zone = ZoneManager()
-zone.set_zone([(100, 100), (400, 100), (400, 400), (100, 400)])
-zone.start_monitoring()
-```
+1. Start the backend — `python main.py` inside `backend/`
+2. Start the frontend — `npm run dev` inside `frontend/`
+3. Open `http://localhost:5173`
+4. Press **Start** to begin live monitoring
+5. Walk into the restricted zone — intrusion alert triggers after 5 seconds
+6. Press **Stop** to end monitoring
 
 ---
 
@@ -106,63 +89,87 @@ zone.start_monitoring()
 
 ### Core Features
 
--  Real-time human detection (YOLOv8)
--  Bounding boxes with confidence scores
--  Custom restricted zone definition
--  Intrusion detection and alert trigger
--  Auto-screenshot on intrusion event
--  SQLite event logging with timestamps
--  Live video feed streaming via Socket.IO
--  React dashboard with live feed and alert history
+- ✅ Real-time human detection using YOLOv8
+- ✅ Bounding boxes with confidence scores
+- ✅ Custom restricted zone monitoring
+- ✅ Intrusion detection with instant alert on screen
+- ✅ 5-second timer before alarm sounds — avoids false triggers
+- ✅ Audible alarm through system speakers
+- ✅ Auto-screenshot saved on every intrusion event
+- ✅ SQLite event logging with timestamps
+- ✅ Live video feed streamed to dashboard via Socket.IO
+- ✅ React dashboard with live feed, zone status, and alert history
 
 ### Detection Capabilities
 
 1. Human Detection — YOLOv8 person class identification
 2. Zone Intrusion — polygon-based restricted area monitoring
-3. Movement Tracking — frame-to-frame bounding box tracking
+3. Multi-point bounding box check — alert fires as soon as person enters zone
 
-### Dashboard Controls
+### Dashboard
 
-| Control | Action |
+| Element | Description |
 |---|---|
-| Start Monitoring | Begin live detection |
-| Stop Monitoring | Pause detection |
-| Set Zone | Draw restricted area on feed |
-| Clear Logs | Reset alert history |
-| View Screenshots | Browse saved intrusion captures |
+| Live Feed | Real-time camera stream with overlays |
+| LIVE / IDLE badge | Shows current monitoring status |
+| Persons Detected | Count of people in frame |
+| Zone Status | CLEAR or BREACH |
+| Total Alerts | Number of intrusion events logged |
+| Alert Log | Timestamped history of all intrusions |
+| Start / Stop | Controls for monitoring |
 
 ---
 
 ## Architecture
 
 ```
+Camera Feed (Webcam / IP Camera / Video File)
+        │
+        ▼
+  OpenCV Frame Capture
+        │
+        ▼
+  YOLOv8 Detection Engine
+        │
+        ▼
+  Zone Manager (intrusion check)
+        │
+   ┌────┴────┐
+  YES        NO
+   │          │
+   ▼          ▼
+Alert Manager  Normal Display
+(alarm + screenshot + log)
+   │
+   ▼
+FastAPI Server
+   │
+   ▼
+Socket.IO (real-time stream)
+   │
+   ▼
+React Dashboard
+```
+
+```
 MoonVision-AI/
-├── Camera Feed (Webcam / IP Camera / Video File)
-│   └── OpenCV Frame Capture
-│       └── YOLOv8 Detection Engine
-│           └── Zone Manager (intrusion check)
-│               ├── Alert Manager (screenshot + log)
-│               └── FastAPI Server
-│                   └── Socket.IO (real-time stream)
-│                       └── React Dashboard (UI)
-│
 ├── backend/
 │   ├── main.py              # FastAPI entry point
-│   ├── detector.py          # YOLOv8 detection logic
-│   ├── zone_manager.py      # Zone definition & intrusion check
-│   ├── alert_manager.py     # Alert trigger & screenshot saving
 │   ├── database.py          # SQLite log management
-│   └── config.py            # Environment config
-│
+│   └── core/
+│       ├── detector.py      # YOLOv8 detection logic
+│       ├── zone_manager.py  # Zone definition & intrusion check
+│       └── alert_manager.py # Alarm, screenshot & logging
 ├── frontend/
-│   ├── src/
-│   │   ├── components/      # Dashboard UI components
-│   │   └── App.jsx
-│   └── package.json
-│
-└── data/
-    ├── screenshots/         # Auto-saved intrusion images
-    └── logs.db              # SQLite database
+│   └── src/
+│       └── App.jsx          # React dashboard
+├── assets/
+│   └── demo.gif             # Demo GIF
+├── data/
+│   ├── screenshots/         # Auto-saved intrusion images
+│   └── logs.db              # SQLite database
+├── requirements.txt
+└── README.md
 ```
 
 ---
@@ -190,10 +197,11 @@ MoonVision-AI/
 ---
 
 ## Author
+
 **Rahul Bhukal**  
 Department of Electronics and Communication Engineering  
 Deenbandhu Chhotu Ram University of Science and Technology
 
 ## License
 
-MIT 
+MIT
